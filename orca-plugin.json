@@ -1,0 +1,88 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "synthetic-usage",
+  "name": "Synthetic Usage",
+  "version": "0.1.0",
+  "description": "Synthetic weekly budget and search quota in Orca's status bar.",
+  "author": { "name": "David Bishop" },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": { "orca": ">=1.4.248" },
+  "main": "src/main.ts",
+  "pluginApi": 1,
+  "contributes": {
+    "statusBarItems": [
+      {
+        "id": "synthetic",
+        "text": "Synthetic …",
+        "icon": "gauge",
+        "tooltip": "Synthetic usage",
+        "command": "synthetic.refresh"
+      },
+      {
+        "id": "synthetic-refresh",
+        "icon": "refresh",
+        "tooltip": "Refresh Synthetic usage",
+        "command": "synthetic.refresh"
+      }
+    ],
+    "commands": [
+      {
+        "id": "synthetic.refresh",
+        "title": "Synthetic: Refresh usage now"
+      },
+      {
+        "id": "synthetic.forgetKeys",
+        "title": "Synthetic: Forget stored API key"
+      }
+    ],
+    "settings": [
+      {
+        "key": "apiKey",
+        "title": "API key",
+        "type": "string",
+        "maxLength": 256,
+        "placeholder": "Paste your Synthetic API key",
+        "description": "Entry-only: on the next refresh the key is moved into the encrypted secret store (macOS Keychain) and this field is cleared. Sent only to https://api.synthetic.new. To remove the stored key run 'Synthetic: Forget stored API key'. Leave empty to borrow the key from OpenCode instead."
+      },
+      {
+        "key": "openCodeUrl",
+        "title": "OpenCode server URL",
+        "type": "string",
+        "maxLength": 512,
+        "placeholder": "http://127.0.0.1:4096",
+        "description": "Optional. Used only when no API key is stored: borrows the Synthetic credential from a running OpenCode server, from 'opencode auth export', or from OpenCode's legacy auth file — in that order."
+      },
+      {
+        "key": "openCodePassword",
+        "title": "OpenCode server password",
+        "type": "string",
+        "maxLength": 256,
+        "description": "Optional. Entry-only: moved into the encrypted secret store and cleared from this field; a ?password= in the server URL is moved too. Leave empty when the server has none."
+      },
+      {
+        "key": "refreshMinutes",
+        "title": "Refresh interval (minutes)",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60
+      },
+      {
+        "key": "display",
+        "title": "Status bar display",
+        "type": "string",
+        "default": "used",
+        "enum": ["used", "remaining"],
+        "enumLabels": ["Percent of weekly budget used", "Percent of weekly budget left"]
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "settings:own" },
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" }
+  ]
+}
